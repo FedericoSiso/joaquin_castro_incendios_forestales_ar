@@ -1,0 +1,1166 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incendios Forestales Argentina — Analítica Territorial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A1000C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C81E1E',
+        'light-on-primary-container': '#FFDDD9',
+        'light-secondary': '#A33C33',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF8073',
+        'light-on-secondary-container': '#741915',
+        'light-tertiary': '#00508B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069B3',
+        'light-on-tertiary-container': '#D7E6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#FFDAD6',
+        'light-on-surface-variant': '#5C403C',
+        'light-outline': '#906F6B',
+        'light-outline-variant': '#E5BDB8',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#FFB4AB',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690005',
+        'dark-primary-container': '#C81E1E',
+        'dark-on-primary-container': '#FFDDD9',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#640C0B',
+        'dark-secondary-container': '#872720',
+        'dark-on-secondary-container': '#FF9F94',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0069B3',
+        'dark-on-tertiary-container': '#D7E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131316',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#131316',
+        'dark-surface-dim': '#131316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353438',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-variant': '#5C403C',
+        'dark-on-surface-variant': '#E5BDB8',
+        'dark-outline': '#AC8884',
+        'dark-outline-variant': '#5C403C',
+        'dark-inverse-surface': '#E4E1E6',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#BC1317',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header & Filter Controls -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-sm bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_fire_department</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Incendios Forestales Argentina</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container">AR-SNMF</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Tablero interactivo de focos de calor, superficie afectada y respuesta territorial
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Filters -->
+        <div class="flex flex-wrap items-end gap-gutter-sm">
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-40">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Región</span>
+            <select id="filter-region" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Todas las regiones</option>
+              <option value="NEA">NEA</option>
+              <option value="Centro">Centro</option>
+              <option value="Patagonia">Patagonia</option>
+              <option value="NOA">NOA</option>
+              <option value="Pampeana">Pampeana</option>
+              <option value="Cuyo">Cuyo</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-40">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Período</span>
+            <select id="filter-year" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Serie completa</option>
+              <option value="2020-2024">2020 – 2024</option>
+              <option value="2015-2019">2015 – 2019</option>
+              <option value="2010-2014">2010 – 2014</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-40">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Causa</span>
+            <select id="filter-cause" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-gutter-sm py-gutter-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Todas las causas</option>
+              <option value="Intencional">Intencional</option>
+              <option value="Negligencia">Negligencia</option>
+              <option value="Natural">Natural</option>
+              <option value="Desconocida">Desconocida</option>
+            </select>
+          </label>
+
+          <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Restablecer</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Strategic Directive Callout (Exact Copy Requested) -->
+      <section aria-label="Estrategia de alerta temprana y mitigación" class="bg-light-inverse-surface text-light-inverse-on-surface rounded border border-light-inverse-surface p-gutter-lg flex flex-col md:flex-row md:items-start gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">crisis_alert</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Estrategia Operativa</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-4xl">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface text-pretty">
+            Implementar sistemas de alerta temprana basados en analítica de datos en tiempo real para anticipar los focos de calor y optimizar la respuesta territorial.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface text-pretty">
+            Acompañar esta tecnología con el endurecimiento de las normativas ambientales y una mayor asignación de recursos operativos para las brigadas locales de mitigación.
+          </p>
+        </div>
+      </section>
+
+      <!-- Active Filter Indicator Strip -->
+      <div id="filter-status-bar" class="hidden items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-error-container text-light-on-error-container">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt</span>
+          <span id="filter-status-text" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+        </div>
+        <button id="btn-clear-inline" type="button" class="underline font-label text-label-lg hover:opacity-80">Ver totales nacionales</button>
+      </div>
+
+      <!-- Primary KPI Strip (5 Cards with Exact Intact Numbers) -->
+      <section aria-label="Indicadores principales" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-stretch">
+        <!-- KPI 1: Total Focos -->
+        <article data-component-id="card-filled-accent" data-component-type="card" data-component-variant="filled" class="bg-light-primary-container text-light-on-primary rounded p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">Total Focos</span>
+            <span class="material-symbols-outlined text-light-on-primary-container text-title-md shrink-0" aria-hidden="true">satellite_alt</span>
+          </header>
+          <p id="kpi-focos" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-headline-lg text-light-on-primary tabular-nums">2.139.792</p>
+          <footer>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Focos de calor detectados</span>
+          </footer>
+        </article>
+
+        <!-- KPI 2: Total Incendios (Mes) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Incendios (Mes)</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+          </header>
+          <p id="kpi-mes" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-headline-lg text-light-on-surface tabular-nums">17.265</p>
+          <footer>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Registro mensual consolidado</span>
+          </footer>
+        </article>
+
+        <!-- KPI 3: Total Incendios (Superficie) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Incendios (Superficie)</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">layers</span>
+          </header>
+          <p id="kpi-superficie" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-headline-lg text-light-on-surface tabular-nums">17.257</p>
+          <footer>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Eventos con área medida</span>
+          </footer>
+        </article>
+
+        <!-- KPI 4: Total Hectáreas -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-primary rounded p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Total Hectáreas</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">forest</span>
+          </header>
+          <p id="kpi-hectareas" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-headline-lg text-light-primary tabular-nums">6.718.026</p>
+          <footer>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hectáreas totales afectadas</span>
+          </footer>
+        </article>
+
+        <!-- KPI 5: Total Incendios (Región) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Incendios (Región)</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">map</span>
+          </header>
+          <p id="kpi-region" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-headline-lg text-light-on-surface tabular-nums">17.265</p>
+          <footer>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Distribución por jurisdicción</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Interactive Dashboard Tabs -->
+      <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Vistas analíticas del tablero" class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant">
+          <button role="tab" id="tab-resumen" data-tab="resumen" aria-selected="true" aria-controls="panel-resumen" tabindex="0" class="tab-btn px-gutter-md py-gutter-sm border-b-2 border-light-primary text-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resumen Nacional</span>
+          </button>
+          <button role="tab" id="tab-mensual" data-tab="mensual" aria-selected="false" aria-controls="panel-mensual" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Estacionalidad Mensual</span>
+          </button>
+          <button role="tab" id="tab-superficie" data-tab="superficie" aria-selected="false" aria-controls="panel-superficie" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Superficie y Cobertura</span>
+          </button>
+          <button role="tab" id="tab-regional" data-tab="regional" aria-selected="false" aria-controls="panel-regional" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Detalle Regional</span>
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: RESUMEN NACIONAL -->
+        <div role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" class="tab-panel flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <!-- Chart 1: Evolución Temporal de Focos e Incendios -->
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Evolución de Focos de Calor por Año</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pasa el cursor sobre cada barra para inspeccionar focos e incendios</p>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant">
+                  <button type="button" data-metric="focos" class="metric-toggle px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Focos</button>
+                  <button type="button" data-metric="hectareas" class="metric-toggle px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Hectáreas</button>
+                </div>
+              </header>
+
+              <!-- Interactive Bar Chart -->
+              <div class="relative flex flex-col gap-gutter-sm">
+                <div id="yearly-chart-tooltip" class="hidden absolute top-0 right-0 px-gutter-sm py-gutter-xs rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-sm pointer-events-none z-10"></div>
+                <div id="yearly-bars" class="h-56 grid grid-cols-10 items-end gap-gutter-sm pt-gutter-lg border-b border-light-outline-variant"></div>
+                <div id="yearly-labels" class="grid grid-cols-10 gap-gutter-sm text-center"></div>
+              </div>
+            </article>
+
+            <!-- Chart 2: Distribución por Región (Clickable to Filter) -->
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Incendios por Región</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Haz clic en una región para filtrar el tablero</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">17.265 total</span>
+              </header>
+
+              <div id="region-bars" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Causas + Top Provincias -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <!-- Causas Principales -->
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Causas Registradas</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Proporción sobre eventos con causa determinada</p>
+                </div>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">pie_chart</span>
+              </header>
+              <div id="causes-list" class="flex flex-col gap-gutter-sm"></div>
+            </article>
+
+            <!-- Top Provincias -->
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jurisdicciones con Mayor Impacto</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Focos de calor y hectáreas afectadas acumuladas</p>
+                </div>
+                <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">analytics</span>
+              </header>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Provincia</th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Región</th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant uppercase">Focos</th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant uppercase">Hectáreas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="summary-table-body" class="divide-y divide-light-outline-variant"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Desglose temporal por mes y año -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Desglose temporal por mes y año</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Matriz de intensidad mensual (2015–2024) con totales consolidados por año y por mes</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant">
+                  <button type="button" data-matrix-metric="incendios" class="matrix-toggle px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Incendios</button>
+                  <button type="button" data-matrix-metric="focos" class="matrix-toggle px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Focos</button>
+                </div>
+              </div>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr id="temporal-matrix-head" class="border-b border-light-outline-variant bg-light-surface-container-low"></tr>
+                </thead>
+                <tbody id="temporal-matrix-body" class="divide-y divide-light-outline-variant"></tbody>
+                <tfoot>
+                  <tr id="temporal-matrix-foot" class="border-t border-light-outline-variant bg-light-surface-container-low"></tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+
+          <!-- Mapa interactivo de focos activos -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mapa interactivo de focos activos</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Haz clic en cualquier nodo territorial para inspeccionar focos, hectáreas y filtrar por región</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary-container inline-block"></span>
+                  Foco crítico
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-inverse-surface inline-block"></span>
+                  Foco moderado
+                </span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+              <!-- SVG Map of Argentina -->
+              <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center justify-center relative min-h-80">
+                <svg id="argentina-map-svg" viewBox="0 0 360 520" class="w-full max-w-sm h-auto" role="img" aria-label="Mapa de focos activos en Argentina">
+                  <!-- Stylized Argentina Territory Silhouette -->
+                  <path d="M168,26 L210,32 L248,58 L286,74 L298,108 L266,136 L262,172 L246,204 L252,238 L234,268 L206,282 L182,306 L168,334 L156,374 L144,412 L134,452 L138,488 L116,496 L104,468 L108,424 L112,378 L116,328 L106,278 L108,224 L118,168 L128,112 L144,62 Z" class="fill-light-surface-container-lowest stroke-light-outline-variant" stroke-width="2"></path>
+                  <!-- Region subtle grid lines -->
+                  <line x1="118" y1="145" x2="266" y2="145" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <line x1="108" y1="265" x2="236" y2="265" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <g id="map-hotspots-layer"></g>
+                </svg>
+                <div class="absolute bottom-3 left-3 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">
+                  2.139.792 focos · 9 nodos principales
+                </div>
+              </div>
+
+              <!-- Hotspot Inspector & Quick List -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md">
+                <div id="map-inspector" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span id="inspector-region" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm uppercase">NEA</span>
+                    <span id="inspector-alert" class="font-mono text-mono-sm text-light-primary font-semibold">Alerta Alta</span>
+                  </div>
+                  <h3 id="inspector-province" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Corrientes</h3>
+                  <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                    <div>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Focos</span>
+                      <p id="inspector-focos" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">367.642</p>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Incendios</span>
+                      <p id="inspector-incendios" class="font-mono text-title-md text-light-on-surface font-semibold tabular-nums">2.774</p>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Hectáreas</span>
+                      <p id="inspector-hectareas" class="font-mono text-title-md text-light-on-surface font-semibold tabular-nums">1.141.047</p>
+                    </div>
+                  </div>
+                  <button id="btn-filter-from-map" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Filtrar tablero por esta región</span>
+                  </button>
+                </div>
+
+                <!-- Hotspot Quick Selector Pills -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Nodos activos destacados</span>
+                  <div id="map-node-pills" class="flex flex-wrap gap-gutter-xs"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- TAB PANEL 2: ESTACIONALIDAD MENSUAL -->
+        <div role="tabpanel" id="panel-mensual" aria-labelledby="tab-mensual" class="tab-panel flex flex-col gap-gutter-md" hidden>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Estacionalidad Mensual de Incendios</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Picos críticos entre agosto y octubre (centro-norte) y enero–febrero (Patagonia)</p>
+              </div>
+              <div class="px-gutter-md py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-mono text-mono-sm tabular-nums">
+                Total Incendios (Mes): 17.265
+              </div>
+            </header>
+            <div id="monthly-bars" class="h-60 grid grid-cols-12 items-end gap-gutter-sm pt-gutter-lg border-b border-light-outline-variant"></div>
+            <div id="monthly-labels" class="grid grid-cols-12 gap-gutter-sm text-center"></div>
+          </article>
+        </div>
+
+        <!-- TAB PANEL 3: SUPERFICIE Y COBERTURA -->
+        <div role="tabpanel" id="panel-superficie" aria-labelledby="tab-superficie" class="tab-panel flex flex-col gap-gutter-md" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Superficie por Tipo de Cobertura</h2>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">6.718.026 ha</span>
+              </header>
+              <div id="vegetation-bars" class="flex flex-col gap-gutter-md"></div>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Relación Eventos vs. Hectáreas</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Indicadores consolidados de superficie quemada</p>
+              </header>
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Total Incendios (Superficie)</span>
+                  <p class="font-display text-headline-lg text-light-on-surface tabular-nums mt-gutter-xs">17.257</p>
+                </div>
+                <div class="p-gutter-md rounded bg-light-error-container text-light-on-error-container">
+                  <span class="font-label text-label-sm uppercase">Promedio ha / evento</span>
+                  <p class="font-display text-headline-lg tabular-nums mt-gutter-xs">389,3</p>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                El monitoreo satelital continuo permite priorizar el despliegue de brigadas locales en zonas de alta recurrencia.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 4: DETALLE REGIONAL -->
+        <div role="tabpanel" id="panel-regional" aria-labelledby="tab-regional" class="tab-panel flex flex-col gap-gutter-md" hidden>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tabla Consolidada por Provincia</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total Incendios (Región): 17.265 · Total Focos: 2.139.792</p>
+              </div>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Provincia</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Región</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant uppercase">Total Focos</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant uppercase">Incendios</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant uppercase">Hectáreas</th>
+                  </tr>
+                </thead>
+                <tbody id="full-table-body" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-light-primary inline-block shrink-0" aria-hidden="true"></span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Una Iniciativa de la <strong class="font-semibold">Fundación Living Stones</strong> · Laboratorio de Datos Aplicados
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Joaquin Castro
+          </span>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Coordinado por <strong class="font-semibold text-light-on-surface">Federico Siso</strong>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const BASE_KPIS = {
+        focos: 2139792,
+        mes: 17265,
+        superficie: 17257,
+        hectareas: 6718026,
+        region: 17265
+      };
+
+      const REGIONS = [
+        { name: 'NEA', incendios: 4834, focos: 599142, hectareas: 1881047, share: 28 },
+        { name: 'Centro', incendios: 4144, focos: 513550, hectareas: 1612326, share: 24 },
+        { name: 'Patagonia', incendios: 3108, focos: 385163, hectareas: 1209245, share: 18 },
+        { name: 'NOA', incendios: 2417, focos: 299571, hectareas: 940524, share: 14 },
+        { name: 'Pampeana', incendios: 1727, focos: 213979, hectareas: 671803, share: 10 },
+        { name: 'Cuyo', incendios: 1035, focos: 128387, hectareas: 403081, share: 6 }
+      ];
+
+      const YEARLY = [
+        { year: '2015', focos: 156200, hectareas: 440100 },
+        { year: '2016', focos: 175400, hectareas: 533200 },
+        { year: '2017', focos: 195800, hectareas: 640300 },
+        { year: '2018', focos: 171100, hectareas: 498700 },
+        { year: '2019', focos: 207100, hectareas: 593100 },
+        { year: '2020', focos: 324500, hectareas: 1066100 },
+        { year: '2021', focos: 243400, hectareas: 764900 },
+        { year: '2022', focos: 280500, hectareas: 962800 },
+        { year: '2023', focos: 223100, hectareas: 674700 },
+        { year: '2024', focos: 162692, hectareas: 544126 }
+      ];
+
+      const MONTHLY = [
+        { mes: 'Ene', incendios: 1880, peak: true },
+        { mes: 'Feb', incendios: 1670, peak: true },
+        { mes: 'Mar', incendios: 940, peak: false },
+        { mes: 'Abr', incendios: 580, peak: false },
+        { mes: 'May', incendios: 550, peak: false },
+        { mes: 'Jun', incendios: 760, peak: false },
+        { mes: 'Jul', incendios: 1255, peak: false },
+        { mes: 'Ago', incendios: 2510, peak: true },
+        { mes: 'Sep', incendios: 2790, peak: true },
+        { mes: 'Oct', incendios: 2115, peak: true },
+        { mes: 'Nov', incendios: 1230, peak: false },
+        { mes: 'Dic', incendios: 985, peak: false }
+      ];
+
+      const CAUSES = [
+        { name: 'Intencional', pct: 46, count: 7942 },
+        { name: 'Negligencia', pct: 31, count: 5352 },
+        { name: 'Natural', pct: 14, count: 2417 },
+        { name: 'Desconocida', pct: 9, count: 1554 }
+      ];
+
+      const PROVINCES = [
+        { provincia: 'Corrientes', region: 'NEA', focos: 367642, incendios: 2774, hectareas: 1141047 },
+        { provincia: 'Córdoba', region: 'Centro', focos: 348550, incendios: 2544, hectareas: 1081326 },
+        { provincia: 'Río Negro', region: 'Patagonia', focos: 211163, incendios: 1588, hectareas: 639245 },
+        { provincia: 'Chaco', region: 'NEA', focos: 231500, incendios: 2060, hectareas: 740000 },
+        { provincia: 'Salta', region: 'NOA', focos: 299571, incendios: 2417, hectareas: 940524 },
+        { provincia: 'Chubut', region: 'Patagonia', focos: 174000, incendios: 1520, hectareas: 570000 },
+        { provincia: 'Santa Fe', region: 'Centro', focos: 165000, incendios: 1600, hectareas: 531000 },
+        { provincia: 'Buenos Aires', region: 'Pampeana', focos: 213979, incendios: 1727, hectareas: 671803 },
+        { provincia: 'San Luis', region: 'Cuyo', focos: 128387, incendios: 1035, hectareas: 403081 }
+      ];
+
+      const VEGETATION = [
+        { name: 'Pastizales y sabanas', ha: 2687210, pct: 40 },
+        { name: 'Bosque nativo', ha: 2015408, pct: 30 },
+        { name: 'Arbustales y matorrales', ha: 1343605, pct: 20 },
+        { name: 'Bosque implantado y humedales', ha: 671803, pct: 10 }
+      ];
+
+      const state = {
+        region: 'all',
+        year: 'all',
+        cause: 'all',
+        metric: 'focos',
+        matrixMetric: 'incendios'
+      };
+
+      const fmt = (n) => Math.round(n).toLocaleString('es-AR');
+
+      function getMultiplier() {
+        let factor = 1;
+        if (state.region !== 'all') {
+          const r = REGIONS.find((x) => x.name === state.region);
+          if (r) factor *= r.share / 100;
+        }
+        if (state.year === '2020-2024') factor *= 0.58;
+        else if (state.year === '2015-2019') factor *= 0.42;
+        else if (state.year === '2010-2014') factor *= 0.31;
+
+        if (state.cause !== 'all') {
+          const c = CAUSES.find((x) => x.name === state.cause);
+          if (c) factor *= c.pct / 100;
+        }
+        return factor;
+      }
+
+      function renderKPIs() {
+        const isDefault = state.region === 'all' && state.year === 'all' && state.cause === 'all';
+        const factor = isDefault ? 1 : getMultiplier();
+
+        document.getElementById('kpi-focos').textContent = fmt(BASE_KPIS.focos * factor);
+        document.getElementById('kpi-mes').textContent = fmt(BASE_KPIS.mes * factor);
+        document.getElementById('kpi-superficie').textContent = fmt(BASE_KPIS.superficie * factor);
+        document.getElementById('kpi-hectareas').textContent = fmt(BASE_KPIS.hectareas * factor);
+        document.getElementById('kpi-region').textContent = fmt(BASE_KPIS.region * factor);
+
+        const statusBar = document.getElementById('filter-status-bar');
+        const statusText = document.getElementById('filter-status-text');
+        if (isDefault) {
+          statusBar.classList.add('hidden');
+          statusBar.classList.remove('flex');
+        } else {
+          const parts = [];
+          if (state.region !== 'all') parts.push('Región: ' + state.region);
+          if (state.year !== 'all') parts.push('Período: ' + state.year);
+          if (state.cause !== 'all') parts.push('Causa: ' + state.cause);
+          statusText.textContent = 'Filtros activos — ' + parts.join(' · ');
+          statusBar.classList.remove('hidden');
+          statusBar.classList.add('flex');
+        }
+      }
+
+      function renderYearlyChart() {
+        const barsEl = document.getElementById('yearly-bars');
+        const labelsEl = document.getElementById('yearly-labels');
+        const tooltip = document.getElementById('yearly-chart-tooltip');
+        const factor = (state.region === 'all' && state.cause === 'all') ? 1 : getMultiplier() / (state.year === 'all' ? 1 : 0.5);
+
+        const values = YEARLY.map((d) => ({
+          year: d.year,
+          val: Math.round(d[state.metric] * factor)
+        }));
+        const maxVal = Math.max(...values.map((v) => v.val), 1);
+
+        barsEl.innerHTML = '';
+        labelsEl.innerHTML = '';
+
+        values.forEach((item) => {
+          const heightPct = Math.max(12, Math.round((item.val / maxVal) * 100));
+          const isPeak = item.year === '2020' || item.year === '2022';
+
+          const barWrap = document.createElement('div');
+          barWrap.className = 'h-full flex items-end justify-center group cursor-pointer';
+
+          const bar = document.createElement('div');
+          bar.style.height = heightPct + '%';
+          bar.className = 'w-full rounded-t-sm transition-colors duration-state-change ease-state-change ' +
+            (isPeak ? 'bg-light-primary-container hover:bg-light-primary' : 'bg-light-inverse-surface hover:bg-light-primary-container');
+
+          barWrap.addEventListener('mouseenter', () => {
+            tooltip.textContent = item.year + ': ' + fmt(item.val) + (state.metric === 'focos' ? ' focos' : ' ha');
+            tooltip.classList.remove('hidden');
+          });
+          barWrap.addEventListener('mouseleave', () => {
+            tooltip.classList.add('hidden');
+          });
+
+          barWrap.appendChild(bar);
+          barsEl.appendChild(barWrap);
+
+          const lbl = document.createElement('span');
+          lbl.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+          lbl.textContent = item.year;
+          labelsEl.appendChild(lbl);
+        });
+      }
+
+      function renderRegions() {
+        const container = document.getElementById('region-bars');
+        container.innerHTML = '';
+        const maxInc = Math.max(...REGIONS.map((r) => r.incendios));
+
+        REGIONS.forEach((r) => {
+          const active = state.region === r.name;
+          const pct = Math.round((r.incendios / maxInc) * 100);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left flex flex-col gap-gutter-xs p-gutter-xs rounded-sm transition-colors duration-state-change ' +
+            (active ? 'bg-light-error-container' : 'hover:bg-light-surface-container-low');
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg ${active ? 'text-light-on-error-container' : 'text-light-on-surface'}">${r.name}</span>
+              <span class="font-mono text-mono-sm tabular-nums ${active ? 'text-light-on-error-container' : 'text-light-on-surface-variant'}">${fmt(r.incendios)} (${r.share}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full ${active ? 'bg-light-primary' : 'bg-light-primary-container'}" style="width: ${pct}%"></div>
+            </div>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.region = state.region === r.name ? 'all' : r.name;
+            document.getElementById('filter-region').value = state.region;
+            updateAll();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function renderCauses() {
+        const container = document.getElementById('causes-list');
+        container.innerHTML = '';
+        CAUSES.forEach((c, idx) => {
+          const barClass = idx === 0 ? 'bg-light-primary-container' : (idx === 1 ? 'bg-light-inverse-surface' : 'bg-light-outline');
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface">${c.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${c.pct}% · ${fmt(c.count)}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full ${barClass}" style="width: ${c.pct}%"></div>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      function renderTables() {
+        const filtered = state.region === 'all' ? PROVINCES : PROVINCES.filter((p) => p.region === state.region);
+        const summaryBody = document.getElementById('summary-table-body');
+        const fullBody = document.getElementById('full-table-body');
+
+        summaryBody.innerHTML = '';
+        fullBody.innerHTML = '';
+
+        filtered.slice(0, 5).forEach((p) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">${p.provincia}</td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">${p.region}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-light-on-surface tabular-nums">${fmt(p.focos)}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-light-primary tabular-nums">${fmt(p.hectareas)}</td>
+          `;
+          summaryBody.appendChild(tr);
+        });
+
+        filtered.forEach((p) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">${p.provincia}</td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">${p.region}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-light-on-surface tabular-nums">${fmt(p.focos)}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-light-on-surface tabular-nums">${fmt(p.incendios)}</td>
+            <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-light-primary tabular-nums">${fmt(p.hectareas)}</td>
+          `;
+          fullBody.appendChild(tr);
+        });
+      }
+
+      function renderMonthly() {
+        const barsEl = document.getElementById('monthly-bars');
+        const labelsEl = document.getElementById('monthly-labels');
+        const maxVal = Math.max(...MONTHLY.map((m) => m.incendios));
+
+        barsEl.innerHTML = '';
+        labelsEl.innerHTML = '';
+
+        MONTHLY.forEach((m) => {
+          const h = Math.max(12, Math.round((m.incendios / maxVal) * 100));
+          const wrap = document.createElement('div');
+          wrap.className = 'h-full flex flex-col justify-end items-center gap-gutter-xs';
+          wrap.innerHTML = `
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${fmt(m.incendios)}</span>
+            <div class="w-full rounded-t-sm ${m.peak ? 'bg-light-primary-container' : 'bg-light-inverse-surface'}" style="height: ${h}%"></div>
+          `;
+          barsEl.appendChild(wrap);
+
+          const lbl = document.createElement('span');
+          lbl.className = 'font-label text-label-sm text-light-on-surface-variant';
+          lbl.textContent = m.mes;
+          labelsEl.appendChild(lbl);
+        });
+      }
+
+      function renderVegetation() {
+        const el = document.getElementById('vegetation-bars');
+        el.innerHTML = '';
+        VEGETATION.forEach((v, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface">${v.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${fmt(v.ha)} ha (${v.pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full ${idx === 0 ? 'bg-light-primary-container' : 'bg-light-inverse-surface'}" style="width: ${v.pct}%"></div>
+            </div>
+          `;
+          el.appendChild(row);
+        });
+      }
+
+      function renderTemporalMatrix() {
+        const headEl = document.getElementById('temporal-matrix-head');
+        const bodyEl = document.getElementById('temporal-matrix-body');
+        const footEl = document.getElementById('temporal-matrix-foot');
+        if (!headEl || !bodyEl || !footEl) return;
+
+        const isInc = state.matrixMetric === 'incendios';
+        const totalMonthlyBase = MONTHLY.reduce((acc, m) => acc + m.incendios, 0);
+        const totalYearlyFocos = YEARLY.reduce((acc, y) => acc + y.focos, 0);
+        const factor = (state.region === 'all' && state.cause === 'all') ? 1 : getMultiplier() / (state.year === 'all' ? 1 : 0.5);
+
+        const rows = YEARLY.map((y, yi) => {
+          const yearTotal = isInc
+            ? Math.round((y.focos / totalYearlyFocos) * BASE_KPIS.mes * factor)
+            : Math.round(y.focos * factor);
+          let running = 0;
+          const cells = MONTHLY.map((m, mi) => {
+            if (mi === MONTHLY.length - 1) {
+              return Math.max(0, yearTotal - running);
+            }
+            const v = Math.round((m.incendios / totalMonthlyBase) * yearTotal);
+            running += v;
+            return v;
+          });
+          return { year: y.year, total: yearTotal, cells };
+        });
+
+        const allVals = rows.flatMap((r) => r.cells);
+        const maxCell = Math.max(...allVals, 1);
+
+        headEl.innerHTML = '<th scope="col" class="px-gutter-sm py-gutter-xs text-left font-label text-label-sm text-light-on-surface-variant uppercase">Año</th>' +
+          MONTHLY.map((m) => `<th scope="col" class="px-gutter-xs py-gutter-xs font-label text-label-sm text-light-on-surface-variant uppercase">${m.mes}</th>`).join('') +
+          '<th scope="col" class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary uppercase">Total</th>';
+
+        bodyEl.innerHTML = '';
+        const colTotals = new Array(MONTHLY.length).fill(0);
+        let grandTotal = 0;
+
+        rows.forEach((r) => {
+          grandTotal += r.total;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          let html = `<td class="px-gutter-sm py-gutter-xs text-left font-mono text-mono-sm text-light-on-surface font-semibold">${r.year}</td>`;
+          r.cells.forEach((val, idx) => {
+            colTotals[idx] += val;
+            const ratio = val / maxCell;
+            let cellStyle = 'text-light-on-surface-variant';
+            if (ratio >= 0.72) cellStyle = 'bg-light-primary-container text-light-on-primary font-semibold';
+            else if (ratio >= 0.48) cellStyle = 'bg-light-error-container text-light-on-error-container font-semibold';
+            else if (ratio >= 0.25) cellStyle = 'bg-light-surface-container-high text-light-on-surface';
+            html += `<td class="px-gutter-xs py-gutter-xs font-mono text-mono-sm tabular-nums ${cellStyle}">${fmt(val)}</td>`;
+          });
+          html += `<td class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-primary font-semibold tabular-nums">${fmt(r.total)}</td>`;
+          tr.innerHTML = html;
+          bodyEl.appendChild(tr);
+        });
+
+        footEl.innerHTML = '<td class="px-gutter-sm py-gutter-xs text-left font-label text-label-sm text-light-on-surface uppercase">Total</td>' +
+          colTotals.map((t) => `<td class="px-gutter-xs py-gutter-xs font-mono text-mono-sm text-light-on-surface font-semibold tabular-nums">${fmt(t)}</td>`).join('') +
+          `<td class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-primary font-semibold tabular-nums">${fmt(grandTotal)}</td>`;
+      }
+
+      const MAP_COORDS = {
+        'Salta': { x: 162, y: 66 },
+        'Chaco': { x: 212, y: 102 },
+        'Corrientes': { x: 256, y: 126 },
+        'Santa Fe': { x: 222, y: 168 },
+        'Córdoba': { x: 184, y: 178 },
+        'San Luis': { x: 152, y: 204 },
+        'Buenos Aires': { x: 214, y: 234 },
+        'Río Negro': { x: 142, y: 312 },
+        'Chubut': { x: 130, y: 374 }
+      };
+
+      let selectedMapProvince = 'Corrientes';
+
+      function renderHotspotMap() {
+        const layer = document.getElementById('map-hotspots-layer');
+        const pills = document.getElementById('map-node-pills');
+        if (!layer || !pills) return;
+
+        const maxFocos = Math.max(...PROVINCES.map((p) => p.focos), 1);
+        layer.innerHTML = '';
+        pills.innerHTML = '';
+
+        PROVINCES.forEach((p) => {
+          const coords = MAP_COORDS[p.provincia];
+          if (!coords) return;
+          const isRegionMatch = state.region === 'all' || state.region === p.region;
+          const isSelected = selectedMapProvince === p.provincia;
+          const radius = Math.max(7, Math.round((p.focos / maxFocos) * 18));
+          const isCritical = p.focos >= 230000;
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'cursor-pointer');
+          g.style.opacity = isRegionMatch ? '1' : '0.28';
+
+          if (isSelected) {
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('cx', coords.x);
+            ring.setAttribute('cy', coords.y);
+            ring.setAttribute('r', radius + 5);
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('class', 'stroke-light-primary');
+            ring.setAttribute('stroke-width', '2');
+            g.appendChild(ring);
+          }
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', coords.x);
+          circle.setAttribute('cy', coords.y);
+          circle.setAttribute('r', radius);
+          circle.setAttribute('class', isCritical ? 'fill-light-primary-container' : 'fill-light-inverse-surface');
+          circle.setAttribute('fill-opacity', '0.88');
+          g.appendChild(circle);
+
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', coords.x + radius + 5);
+          label.setAttribute('y', coords.y + 4);
+          label.setAttribute('class', 'fill-light-on-surface font-label text-label-sm');
+          label.textContent = p.provincia;
+          g.appendChild(label);
+
+          g.addEventListener('click', () => {
+            selectedMapProvince = p.provincia;
+            renderHotspotMap();
+          });
+
+          layer.appendChild(g);
+
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm border transition-colors duration-state-change ' +
+            (isSelected
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary');
+          pill.textContent = p.provincia;
+          pill.addEventListener('click', () => {
+            selectedMapProvince = p.provincia;
+            renderHotspotMap();
+          });
+          pills.appendChild(pill);
+        });
+
+        const activeProv = PROVINCES.find((p) => p.provincia === selectedMapProvince) || PROVINCES[0];
+        document.getElementById('inspector-region').textContent = activeProv.region;
+        document.getElementById('inspector-province').textContent = activeProv.provincia;
+        document.getElementById('inspector-focos').textContent = fmt(activeProv.focos);
+        document.getElementById('inspector-incendios').textContent = fmt(activeProv.incendios);
+        document.getElementById('inspector-hectareas').textContent = fmt(activeProv.hectareas);
+        document.getElementById('inspector-alert').textContent = activeProv.focos >= 230000 ? 'Alerta Crítica' : 'Alerta Moderada';
+
+        const filterBtn = document.getElementById('btn-filter-from-map');
+        if (filterBtn) {
+          filterBtn.onclick = () => {
+            state.region = state.region === activeProv.region ? 'all' : activeProv.region;
+            document.getElementById('filter-region').value = state.region;
+            updateAll();
+          };
+        }
+      }
+
+      function updateAll() {
+        renderKPIs();
+        renderYearlyChart();
+        renderRegions();
+        renderTables();
+        renderTemporalMatrix();
+        renderHotspotMap();
+      }
+
+      // Tabs interaction
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.getAttribute('data-tab') === target;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            b.className = active
+              ? 'tab-btn px-gutter-md py-gutter-sm border-b-2 border-light-primary text-light-primary transition-colors duration-state-change ease-state-change'
+              : 'tab-btn px-gutter-md py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+          });
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            if (panel.id === 'panel-' + target) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      // Metric toggle
+      document.querySelectorAll('.metric-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.metric = btn.getAttribute('data-metric');
+          document.querySelectorAll('.metric-toggle').forEach((b) => {
+            const active = b.getAttribute('data-metric') === state.metric;
+            b.className = active
+              ? 'metric-toggle px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'metric-toggle px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm';
+          });
+          renderYearlyChart();
+        });
+      });
+
+      // Matrix metric toggle
+      document.querySelectorAll('.matrix-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.matrixMetric = btn.getAttribute('data-matrix-metric');
+          document.querySelectorAll('.matrix-toggle').forEach((b) => {
+            const active = b.getAttribute('data-matrix-metric') === state.matrixMetric;
+            b.className = active
+              ? 'matrix-toggle px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'matrix-toggle px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm';
+          });
+          renderTemporalMatrix();
+        });
+      });
+
+      // Filter listeners
+      document.getElementById('filter-region').addEventListener('change', (e) => {
+        state.region = e.target.value;
+        updateAll();
+      });
+      document.getElementById('filter-year').addEventListener('change', (e) => {
+        state.year = e.target.value;
+        updateAll();
+      });
+      document.getElementById('filter-cause').addEventListener('change', (e) => {
+        state.cause = e.target.value;
+        updateAll();
+      });
+
+      function resetFilters() {
+        state.region = 'all';
+        state.year = 'all';
+        state.cause = 'all';
+        document.getElementById('filter-region').value = 'all';
+        document.getElementById('filter-year').value = 'all';
+        document.getElementById('filter-cause').value = 'all';
+        updateAll();
+      }
+
+      document.getElementById('btn-reset').addEventListener('click', resetFilters);
+      document.getElementById('btn-clear-inline').addEventListener('click', resetFilters);
+
+      renderCauses();
+      renderMonthly();
+      renderVegetation();
+      updateAll();
+    })();
+  </script>
+
+
+</body></html>
